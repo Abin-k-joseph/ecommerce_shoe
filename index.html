@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIUS — Modern Footwear Store | Men &amp; Women</title>
+  <meta name="description" content="Shop premium handcrafted shoes, sneakers, boots, loafers, and heels for Men and Women. Enjoy free shipping on orders over ₹2,499 and hassle-free returns." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👟</text></svg>">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <!-- <div class="header-top-banner">
+    <span>Free Express Shipping on Orders Over ₹2,499 &bull; Use code <strong>SALE20</strong> for 20% off Spring Styles</span>
+  </div> -->
+
+  <!-- Sticky Modern Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Aurelius Store Home">
+        <span class="logo-title">AURELIUS</span>
+        <span class="logo-sub">FOOTWEAR &bull; EST. 2026</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="shop.html?category=Men" class="nav-link">Men</a></li>
+          <li><a href="shop.html?category=Women" class="nav-link">Women</a></li>
+          <li><a href="shop.html" class="nav-link">All Shoes</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Icons -->
+      <div class="header-actions">
+        <button class="header-icon-btn search-trigger-btn" aria-label="Search shoes">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <a href="cart.html" class="header-icon-btn" aria-label="Shopping Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-badge-count hidden">0</span>
+        </a>
+        <button id="hamburger-toggle" class="hamburger-btn" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer-overlay" class="mobile-drawer-overlay"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <span class="logo-title" style="font-size: 1.25rem;">AURELIUS</span>
+      <button id="drawer-close-btn" class="drawer-close-btn" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="drawer-nav-links">
+      <li><a href="index.html" class="drawer-nav-link active">Home <span>&rarr;</span></a></li>
+      <li><a href="shop.html?category=Men" class="drawer-nav-link">Men's Shoes <span>&rarr;</span></a></li>
+      <li><a href="shop.html?category=Women" class="drawer-nav-link">Women's Shoes <span>&rarr;</span></a></li>
+      <li><a href="shop.html" class="drawer-nav-link">All Collections <span>&rarr;</span></a></li>
+      <li><a href="cart.html" class="drawer-nav-link">Shopping Cart <span>&rarr;</span></a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Handcrafted Quality Footwear &bull; Free Shipping Over ₹2,499</p>
+    </div>
+  </aside>
+
+  <!-- Live Search Modal -->
+  <div id="search-modal-overlay" class="search-modal-overlay">
+    <div class="search-modal-container">
+      <div class="search-input-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="search-modal-input" class="search-modal-input" placeholder="Search Men, Women, Sneakers, Loafers, Boots..." />
+        <button id="search-modal-close" class="search-modal-close" aria-label="Close search">&times;</button>
+      </div>
+      <div id="search-results-container" class="search-results-dropdown">
+        <div class="text-center" style="padding: 2rem; color: var(--text-muted);">Type to search footwear...</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span>✨ Spring Collection 2026</span>
+          </div>
+          <h1 class="hero-title">
+            <span>Step Into Comfort.</span>
+            <span class="hero-highlight-text">Crafted for Everyday.</span>
+          </h1>
+          <p class="hero-description">
+            Discover premium handcrafted footwear for Men and Women. Built with full-grain leathers, cushioned insoles, and timeless silhouettes engineered for all-day comfort.
+          </p>
+          <div class="hero-actions">
+            <a href="shop.html?category=Men" class="btn btn-primary btn-lg">Shop Men's &rarr;</a>
+            <a href="shop.html?category=Women" class="btn btn-dark btn-lg">Shop Women's &rarr;</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Full-Grain Leather</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="stat-num">30-Day</div>
+              <div class="stat-label">Risk-Free Returns</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="stat-num">4.9 ★</div>
+              <div class="stat-label">Customer Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-image-card">
+            <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1000&q=80" alt="Oxford Red Sole">
+          </div>
+          <div class="hero-floating-card">
+            <div>
+              <div class="floating-card-title">Oxford Red Sole</div>
+              <div class="floating-card-desc">₹6,999 &bull; In Stock</div>
+            </div>
+            <a href="shop.html?category=Men" class="btn btn-primary btn-sm">Shop Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Props Strip -->
+    <div class="value-props-bar">
+      <div class="container">
+        <div class="props-grid">
+          <div class="prop-item">
+            <div class="prop-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            </div>
+            <div class="prop-text">
+              <h4>Free Express Shipping</h4>
+              <p>On all orders over ₹2,499</p>
+            </div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            </div>
+            <div class="prop-text">
+              <h4>30-Day Easy Returns</h4>
+              <p>Hassle-free exchange policy</p>
+            </div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <div class="prop-text">
+              <h4>Secure Checkout</h4>
+              <p>256-bit encrypted payments</p>
+            </div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <div class="prop-text">
+              <h4>Artisan Quality</h4>
+              <p>Direct from European workshops</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Tiles (MEN & WOMEN) -->
+    <section class="section-padding" style="background-color: #ffffff; border-bottom: 1px solid var(--border-light);">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-eyebrow">Shop By Department</span>
+          <h2 class="section-title">Explore Collections</h2>
+          <p class="section-subtitle" style="margin: 0 auto;">Find the perfect pair tailored for every occasion, from business meetings to weekend getaways.</p>
+        </div>
+
+        <div class="category-tiles-grid">
+          <a href="shop.html?category=Men" class="category-tile">
+            <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1000&q=80" alt="Men's Footwear" loading="lazy" />
+            <div class="category-tile-overlay">
+              <span class="badge badge-hot" style="width: fit-content; margin-bottom: 0.5rem;">Men's Department</span>
+              <h3 class="category-tile-title">Men's Collection</h3>
+              <span class="category-tile-link">Oxfords, Sneakers, Boots &amp; Loafers &rarr;</span>
+            </div>
+          </a>
+
+          <a href="shop.html?category=Women" class="category-tile">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1000&q=80" alt="Women's Footwear" loading="lazy" />
+            <div class="category-tile-overlay">
+              <span class="badge badge-new" style="width: fit-content; margin-bottom: 0.5rem;">Women's Department</span>
+              <h3 class="category-tile-title">Women's Collection</h3>
+              <span class="category-tile-link">Heels, Flats, Sneakers &amp; Ankle Boots &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Showcase with Dynamic Tabs (Bestsellers / Men / Women / New) -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.25rem;">
+          <div>
+            <span class="section-eyebrow">Featured Products</span>
+            <h2 class="section-title">Trending Styles</h2>
+          </div>
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+            <button class="collection-tab-btn active" data-tab="bestsellers">Best Sellers</button>
+            <button class="collection-tab-btn" data-tab="men">Men's Shoes</button>
+            <button class="collection-tab-btn" data-tab="women">Women's Shoes</button>
+            <button class="collection-tab-btn" data-tab="new">New Arrivals</button>
+          </div>
+        </div>
+
+        <div id="home-featured-grid" class="product-grid">
+          <!-- Populated dynamically by main.js -->
+        </div>
+
+        <div class="text-center" style="margin-top: 3rem;">
+          <a href="shop.html" class="btn btn-outline btn-lg">View All Shoes &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section-padding" style="background-color: #ffffff; border-top: 1px solid var(--border-light);">
+      <div class="container" style="max-width: 680px; text-align: center;">
+        <span class="section-eyebrow">Stay Connected</span>
+        <h2 class="section-title" style="margin-bottom: 0.75rem;">Get 10% Off Your First Order</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.75rem; font-size: 0.98rem;">
+          Subscribe to our newsletter for exclusive sales, new releases, and footwear care guides.
+        </p>
+        <form id="newsletter-form" style="display: flex; gap: 0.5rem; max-width: 480px; margin: 0 auto; flex-wrap: wrap;">
+          <input type="email" class="form-input" style="flex: 1; min-width: 220px;" placeholder="Enter your email address..." required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-weight: 800; font-size: 1.35rem; color: #fff; margin-bottom: 0.75rem;">AURELIUS</div>
+          <p style="font-size: 0.88rem; line-height: 1.6; max-width: 300px;">
+            Modern footwear crafted with premium full-grain leathers and ergonomic comfort for everyday life.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Men's Shoes</h4>
+          <ul class="footer-links-list">
+            <li><a href="shop.html?category=Men">All Men's</a></li>
+            <li><a href="shop.html?category=Formal">Dress Oxfords</a></li>
+            <li><a href="shop.html?category=Sneakers">Leather Sneakers</a></li>
+            <li><a href="shop.html?category=Boots">Chelsea Boots</a></li>
+            <li><a href="shop.html?category=Loafers">Suede Loafers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Women's Shoes</h4>
+          <ul class="footer-links-list">
+            <li><a href="shop.html?category=Women">All Women's</a></li>
+            <li><a href="shop.html?category=Heels">Stiletto Pumps</a></li>
+            <li><a href="shop.html?category=Flats">Ballet Flats</a></li>
+            <li><a href="shop.html?category=Boots">Ankle Boots</a></li>
+            <li><a href="shop.html?category=Sneakers">Platform Court</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Help &amp; Support</h4>
+          <ul class="footer-links-list">
+            <li><a href="cart.html">View Shopping Cart</a></li>
+            <li><a href="checkout.html">Track Order</a></li>
+            <li><a href="shop.html">Shipping &amp; Returns</a></li>
+            <li><a href="shop.html">Size Guide</a></li>
+            <li><a href="shop.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Aurelius Footwear Co. All rights reserved.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

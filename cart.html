@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart | AURELIUS Footwear</title>
+  <meta name="description" content="Review items in your shopping cart, apply promo codes, and proceed to secure checkout." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👟</text></svg>">
+</head>
+<body>
+
+  <!-- Announcement Bar
+  <div class="header-top-banner">
+    <span>Free Express Shipping on Orders Over ₹2,499 &bull; Use code <strong>SALE20</strong> for 20% off</span>
+  </div> -->
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Aurelius Store Home">
+        <span class="logo-title">AURELIUS</span>
+        <span class="logo-sub">FOOTWEAR &bull; EST. 2026</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html?category=Men" class="nav-link">Men</a></li>
+          <li><a href="shop.html?category=Women" class="nav-link">Women</a></li>
+          <li><a href="shop.html" class="nav-link">All Shoes</a></li>
+        </ul>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <button class="header-icon-btn search-trigger-btn" aria-label="Search catalog">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <a href="cart.html" class="header-icon-btn" aria-label="Shopping Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-badge-count hidden">0</span>
+        </a>
+        <button id="hamburger-toggle" class="hamburger-btn" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer-overlay" class="mobile-drawer-overlay"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <span class="logo-title" style="font-size: 1.25rem;">AURELIUS</span>
+      <button id="drawer-close-btn" class="drawer-close-btn" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="drawer-nav-links">
+      <li><a href="index.html" class="drawer-nav-link">Home <span>&rarr;</span></a></li>
+      <li><a href="shop.html?category=Men" class="drawer-nav-link">Men's Shoes <span>&rarr;</span></a></li>
+      <li><a href="shop.html?category=Women" class="drawer-nav-link">Women's Shoes <span>&rarr;</span></a></li>
+      <li><a href="shop.html" class="drawer-nav-link">All Collections <span>&rarr;</span></a></li>
+      <li><a href="cart.html" class="drawer-nav-link active">Shopping Cart <span>&rarr;</span></a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Handcrafted Quality Footwear &bull; Free Shipping Over ₹2,499</p>
+    </div>
+  </aside>
+
+  <!-- Search Modal -->
+  <div id="search-modal-overlay" class="search-modal-overlay">
+    <div class="search-modal-container">
+      <div class="search-input-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="search-modal-input" class="search-modal-input" placeholder="Search Men, Women, Sneakers, Loafers, Boots..." />
+        <button id="search-modal-close" class="search-modal-close" aria-label="Close search">&times;</button>
+      </div>
+      <div id="search-results-container" class="search-results-dropdown">
+        <div class="text-center" style="padding: 2rem; color: var(--text-muted);">Type to search footwear...</div>
+      </div>
+    </div>
+  </div>
+
+  <main id="cart-page-container">
+    <div class="container section-padding-sm">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span class="current">Shopping Cart</span>
+      </div>
+
+      <h1 style="font-size: clamp(1.75rem, 3vw, 2.35rem); margin-bottom: 1.75rem;">
+        Your Shopping Cart
+      </h1>
+
+      <!-- Active Cart Layout -->
+      <div id="cart-full-layout" class="cart-layout">
+        <!-- Items Table Column -->
+        <div>
+          <div class="cart-items-container">
+            <div class="cart-header-row">
+              <div>Item Details</div>
+              <div>Price</div>
+              <div>Quantity</div>
+              <div>Total</div>
+              <div></div>
+            </div>
+
+            <div id="cart-items-list">
+              <!-- Hydrated dynamically by main.js -->
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <a href="shop.html" class="btn btn-outline btn-sm">&larr; Continue Shopping</a>
+          </div>
+        </div>
+
+        <!-- Sticky Order Summary Sidebar -->
+        <div>
+          <div class="cart-summary-card">
+            <h3>Order Summary</h3>
+
+            <!-- Free Shipping Progress Meter -->
+            <div class="free-shipping-progress-wrap">
+              <div id="free-shipping-text-msg" class="free-shipping-text">
+                Add <strong>₹2,499</strong> more for <strong>Free Shipping</strong>.
+              </div>
+              <div class="progress-bar-bg">
+                <div id="free-shipping-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Promo Code Box -->
+            <div class="promo-code-box">
+              <input type="text" id="cart-promo-input" class="promo-input" placeholder="Promo code (e.g. SALE20)" />
+              <button id="cart-promo-apply-btn" class="btn btn-dark btn-sm">Apply</button>
+            </div>
+            
+            <div id="applied-promo-wrap">
+              <!-- Applied Promo Badge -->
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="price-breakdown">
+              <div class="price-row">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal-val">₹0</strong>
+              </div>
+              <div class="price-row discount-row" id="cart-discount-row" style="display: none;">
+                <span id="cart-discount-label">Discount</span>
+                <strong id="cart-discount-val">-₹0</strong>
+              </div>
+              <div class="price-row">
+                <span>Estimated Shipping</span>
+                <span id="cart-shipping-val">FREE</span>
+              </div>
+              <div class="price-row">
+                <span>Estimated GST (12%)</span>
+                <span id="cart-tax-val">₹0</span>
+              </div>
+              <div class="price-row total-row">
+                <span>Total</span>
+                <span id="cart-final-total-val">₹0</span>
+              </div>
+            </div>
+
+            <!-- Proceed to Checkout Button -->
+            <a href="checkout.html" class="btn btn-primary btn-full btn-lg">
+              Proceed to Checkout &rarr;
+            </a>
+
+            <!-- Safe Checkout Guarantee -->
+            <div style="margin-top: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>Encrypted &amp; Secure Checkout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State View -->
+      <div id="cart-empty-view" class="empty-catalog-state" style="display: none; max-width: 600px; margin: 3rem auto;">
+        <div class="empty-icon">🛒</div>
+        <h3>Your Shopping Cart is Empty</h3>
+        <p>You have not added any footwear to your cart yet. Explore our Men's and Women's collections.</p>
+        <div style="display: flex; gap: 0.75rem; justify-content: center; margin-top: 1.5rem;">
+          <a href="shop.html?category=Men" class="btn btn-primary btn-sm">Shop Men's</a>
+          <a href="shop.html?category=Women" class="btn btn-outline btn-sm">Shop Women's</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-weight: 800; font-size: 1.35rem; color: #fff; margin-bottom: 0.75rem;">AURELIUS</div>
+          <p style="font-size: 0.88rem; line-height: 1.6; max-width: 300px;">
+            Modern footwear crafted with premium full-grain leathers and ergonomic comfort for everyday life.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Men's Shoes</h4>
+          <ul class="footer-links-list">
+            <li><a href="shop.html?category=Men">All Men's</a></li>
+            <li><a href="shop.html?category=Formal">Dress Oxfords</a></li>
+            <li><a href="shop.html?category=Sneakers">Leather Sneakers</a></li>
+            <li><a href="shop.html?category=Boots">Chelsea Boots</a></li>
+            <li><a href="shop.html?category=Loafers">Suede Loafers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Women's Shoes</h4>
+          <ul class="footer-links-list">
+            <li><a href="shop.html?category=Women">All Women's</a></li>
+            <li><a href="shop.html?category=Heels">Stiletto Pumps</a></li>
+            <li><a href="shop.html?category=Flats">Ballet Flats</a></li>
+            <li><a href="shop.html?category=Boots">Ankle Boots</a></li>
+            <li><a href="shop.html?category=Sneakers">Platform Court</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Help &amp; Support</h4>
+          <ul class="footer-links-list">
+            <li><a href="cart.html">View Shopping Cart</a></li>
+            <li><a href="checkout.html">Track Order</a></li>
+            <li><a href="shop.html">Shipping &amp; Returns</a></li>
+            <li><a href="shop.html">Size Guide</a></li>
+            <li><a href="shop.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Aurelius Footwear Co. All rights reserved.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

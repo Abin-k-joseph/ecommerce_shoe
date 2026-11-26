@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details | AURELIUS Footwear</title>
+  <meta name="description" content="Discover premium handcrafted footwear. Explore detailed specifications, sizing, and order with complimentary delivery." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👟</text></svg>">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <!-- <div class="header-top-banner">
+    <span>Free Express Shipping on Orders Over ₹2,499 &bull; 30-Day Hassle-Free Returns</span>
+  </div> -->
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Aurelius Store Home">
+        <span class="logo-title">AURELIUS</span>
+        <span class="logo-sub">FOOTWEAR &bull; EST. 2026</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html?category=Men" class="nav-link">Men</a></li>
+          <li><a href="shop.html?category=Women" class="nav-link">Women</a></li>
+          <li><a href="shop.html" class="nav-link">All Shoes</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Icons -->
+      <div class="header-actions">
+        <button class="header-icon-btn search-trigger-btn" aria-label="Search catalog">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <a href="cart.html" class="header-icon-btn" aria-label="Shopping Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-badge-count hidden">0</span>
+        </a>
+        <button id="hamburger-toggle" class="hamburger-btn" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer-overlay" class="mobile-drawer-overlay"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <span class="logo-title" style="font-size: 1.25rem;">AURELIUS</span>
+      <button id="drawer-close-btn" class="drawer-close-btn" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="drawer-nav-links">
+      <li><a href="index.html" class="drawer-nav-link">Home <span>&rarr;</span></a></li>
+      <li><a href="shop.html?category=Men" class="drawer-nav-link">Men's Shoes <span>&rarr;</span></a></li>
+      <li><a href="shop.html?category=Women" class="drawer-nav-link">Women's Shoes <span>&rarr;</span></a></li>
+      <li><a href="shop.html" class="drawer-nav-link">All Collections <span>&rarr;</span></a></li>
+      <li><a href="cart.html" class="drawer-nav-link">Shopping Cart <span>&rarr;</span></a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Handcrafted Quality Footwear &bull; Free Shipping Over ₹2,499</p>
+    </div>
+  </aside>
+
+  <!-- Search Modal -->
+  <div id="search-modal-overlay" class="search-modal-overlay">
+    <div class="search-modal-container">
+      <div class="search-input-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="search-modal-input" class="search-modal-input" placeholder="Search Men, Women, Sneakers, Loafers, Boots..." />
+        <button id="search-modal-close" class="search-modal-close" aria-label="Close search">&times;</button>
+      </div>
+      <div id="search-results-container" class="search-results-dropdown">
+        <div class="text-center" style="padding: 2rem; color: var(--text-muted);">Type to search footwear...</div>
+      </div>
+    </div>
+  </div>
+
+  <main id="pdp-container">
+    <!-- Breadcrumbs -->
+    <div style="background: #ffffff; border-bottom: 1px solid var(--border-light); padding: 1rem 0;">
+      <div class="container">
+        <div class="breadcrumbs" style="margin-bottom: 0;">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="shop.html">Collections</a>
+          <span>/</span>
+          <a href="shop.html" id="pdp-breadcrumb-category">Category</a>
+          <span>/</span>
+          <span class="current" id="pdp-breadcrumb-name">Product Name</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main PDP Content -->
+    <div class="container section-padding-sm">
+      <div class="pdp-grid">
+        <!-- Gallery Section -->
+        <div class="pdp-gallery-wrap">
+          <div id="pdp-main-image-viewport" class="pdp-main-image-viewport">
+            <img id="pdp-main-image" class="pdp-main-image" src="" alt="Product View" />
+          </div>
+          <!-- Thumbnail strip -->
+          <div id="pdp-thumbnails-strip" class="pdp-thumbnails-strip">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Product Information & Order Actions -->
+        <div class="pdp-info-wrap">
+          <div id="pdp-category" class="pdp-category-tag">Men's Footwear • Formal</div>
+          <h1 id="pdp-title" class="pdp-title">Oxford Red Sole</h1>
+          
+          <div class="pdp-rating-strip">
+            <div class="pdp-stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <strong id="pdp-rating-num" style="margin-left: 4px; color: var(--text-main);">4.9</strong>
+            </div>
+            <span id="pdp-review-count" class="pdp-review-count">(128 customer reviews)</span>
+            <span class="badge badge-sale" id="pdp-save-badge" style="margin-left: auto;">Save 22%</span>
+          </div>
+
+          <div class="pdp-price-wrap">
+            <span id="pdp-price" class="pdp-price">₹6,999</span>
+            <span id="pdp-price-original" class="pdp-price-original">₹8,999</span>
+          </div>
+
+          <p id="pdp-description" class="pdp-description">
+            The Oxford Red Sole is the benchmark of modern formal footwear. Cut from a single flawless piece of Italian calfskin leather with a hand-burnished finish.
+          </p>
+
+          <!-- Color Variant Selector -->
+          <div class="pdp-option-section">
+            <div class="pdp-option-header">
+              <span class="pdp-option-title">Color: <span id="pdp-selected-color-label" class="pdp-option-value">Classic Black</span></span>
+            </div>
+            <div id="pdp-color-swatches" class="color-swatch-list">
+              <!-- Hydrated dynamically -->
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="pdp-option-section">
+            <div class="pdp-option-header">
+              <span class="pdp-option-title">Select IND Size: <span id="pdp-selected-size-label" class="pdp-option-value">IND 8</span></span>
+              <a href="#size-accordion" class="card-view-link" style="font-size: 0.82rem;">Size Guide</a>
+            </div>
+            <div id="pdp-size-grid" class="pdp-size-grid">
+              <!-- Hydrated dynamically -->
+            </div>
+          </div>
+
+          <!-- Quantity Stepper & CTA -->
+          <div class="pdp-qty-row">
+            <span style="font-weight: 700; font-size: 0.92rem;">Quantity:</span>
+            <div class="qty-stepper">
+              <button id="pdp-qty-minus" class="qty-btn" aria-label="Decrease quantity">-</button>
+              <input type="text" id="pdp-qty-input" class="qty-input" value="1" readonly aria-label="Quantity"/>
+              <button id="pdp-qty-plus" class="qty-btn" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <!-- Add to Cart & Buy Now Buttons -->
+          <div class="pdp-cta-actions">
+            <button id="pdp-add-to-bag-btn" class="btn btn-primary btn-lg" style="flex: 1.2;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              Add to Cart
+            </button>
+            <button id="pdp-buy-now-btn" class="btn btn-accent btn-lg" style="flex: 1;">
+              Buy Now
+            </button>
+          </div>
+
+          <!-- Trust Badges Strip -->
+          <div class="pdp-trust-badges">
+            <div class="pdp-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              <span>Free Shipping Over ₹2,499</span>
+            </div>
+            <div class="pdp-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              <span>30-Day Easy Returns</span>
+            </div>
+            <div class="pdp-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>100% Genuine Leather</span>
+            </div>
+          </div>
+
+          <!-- Product Details Accordions -->
+          <div class="accordion-list">
+            <div class="accordion-item open">
+              <button class="accordion-trigger">
+                <span>Materials &amp; Construction</span>
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-content">
+                <ul id="pdp-specs-list" class="specs-list">
+                  <!-- Populated by JS -->
+                </ul>
+              </div>
+            </div>
+
+            <div class="accordion-item" id="size-accordion">
+              <button class="accordion-trigger">
+                <span>Size &amp; Fit Recommendations</span>
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-content">
+                <p>
+                  This footwear is crafted true to standard Indian / UK shoe measurements (IND / UK). If you are between sizes or prefer a slightly relaxed fit with thick socks, we recommend ordering one size up for optimal comfort.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                <span>Shipping &amp; Return Policy</span>
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-content">
+                <p>
+                  Orders are dispatched within 24-48 business hours with express tracked courier across India. Enjoy 30-day complimentary exchanges and returns in unworn condition.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <div style="margin-top: 5rem;">
+        <div class="section-header">
+          <span class="section-eyebrow">Complete The Look</span>
+          <h2 class="section-title">You May Also Like</h2>
+        </div>
+        <div id="pdp-related-grid" class="product-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-weight: 800; font-size: 1.35rem; color: #fff; margin-bottom: 0.75rem;">AURELIUS</div>
+          <p style="font-size: 0.88rem; line-height: 1.6; max-width: 300px;">
+            Modern footwear crafted with premium full-grain leathers and ergonomic comfort for everyday life.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Men's Shoes</h4>
+          <ul class="footer-links-list">
+            <li><a href="shop.html?category=Men">All Men's</a></li>
+            <li><a href="shop.html?category=Formal">Dress Oxfords</a></li>
+            <li><a href="shop.html?category=Sneakers">Leather Sneakers</a></li>
+            <li><a href="shop.html?category=Boots">Chelsea Boots</a></li>
+            <li><a href="shop.html?category=Loafers">Suede Loafers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Women's Shoes</h4>
+          <ul class="footer-links-list">
+            <li><a href="shop.html?category=Women">All Women's</a></li>
+            <li><a href="shop.html?category=Heels">Stiletto Pumps</a></li>
+            <li><a href="shop.html?category=Flats">Ballet Flats</a></li>
+            <li><a href="shop.html?category=Boots">Ankle Boots</a></li>
+            <li><a href="shop.html?category=Sneakers">Platform Court</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Help &amp; Support</h4>
+          <ul class="footer-links-list">
+            <li><a href="cart.html">View Shopping Cart</a></li>
+            <li><a href="checkout.html">Track Order</a></li>
+            <li><a href="shop.html">Shipping &amp; Returns</a></li>
+            <li><a href="shop.html">Size Guide</a></li>
+            <li><a href="shop.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Aurelius Footwear Co. All rights reserved.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
